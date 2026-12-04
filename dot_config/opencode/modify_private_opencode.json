@@ -6,6 +6,11 @@
       "~/.local/share/opencode-skills/mattpocock/skills/engineering"
       "~/.local/share/opencode-skills/mattpocock/skills/productivity"
 -}}
+{{- $settings := dict
+      "experimental" (dict
+        "todo" true
+        "subagent_depth" 2)
+-}}
 
 {{- $config := dict -}}
 {{- if trim .chezmoi.stdin -}}
@@ -20,4 +25,5 @@
 {{-   end -}}
 {{-   $config = set $config $key $entries -}}
 {{- end -}}
+{{- $config = mergeOverwrite $config $settings -}}
 {{- includeTemplate "merged-json" (list .chezmoi.stdin $config) -}}
