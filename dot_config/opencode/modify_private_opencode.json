@@ -9,7 +9,9 @@
 {{- $settings := dict
       "experimental" (dict
         "todo" true
-        "subagent_depth" 2)
+        "subagent_depth" 2
+        "full_codemode" true
+        "codemode_agents" true)
 -}}
 
 {{- $config := dict -}}

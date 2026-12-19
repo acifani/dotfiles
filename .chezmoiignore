@@ -16,6 +16,10 @@ CLAUDE.md
 .gitconfig-work
 {{ end }}
 
+{{ if not (or .claude .codex .opencode) }}
+.agents
+{{ end }}
+
 {{ if not .claude }}
 .claude
 {{ end }}
