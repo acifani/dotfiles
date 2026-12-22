@@ -34,6 +34,9 @@
 {{- range $key, $value := $env -}}
 {{-   $config = setValueAtPath (list "env" $key) $value $config -}}
 {{- end -}}
+{{- if eq .profile "personal" -}}
+{{-   $settings = setValueAtPath "attribution" (dict "pr" "" "sessionUrl" false) $settings -}}
+{{- end -}}
 {{- range $key, $value := $settings -}}
 {{-   $config = setValueAtPath (list $key) $value $config -}}
 {{- end -}}
